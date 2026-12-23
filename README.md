@@ -1,97 +1,34 @@
+# Finding white and yellow lane markings in road photos
 
+We used OpenCV to highlight lane markings in red. A bright object beside the road can look like a white stripe, so the first step is to draw a boundary around the part of the road you want to inspect.
 
-# Road Lane Detection Using Digital Image Processing
+[See the detection examples](Lane_Detection_Results.pdf.pdf) · [Open the Python script](Lane_Detection_Source_Code.py.py)
 
-**DIP Semester Project | EE 449L – Digital Image Processing**
+## Try it on a road photo
 
-Department of Electrical Engineering  
-Namal University, Mianwali, Pakistan
-
-## Project Overview
-
-This project detects white and yellow lane markings in road images using digital image processing techniques.
-
-The system uses HSV colour segmentation, thresholding, binary masks and a manually selected Region of Interest (ROI). Detected lane pixels are highlighted in red on the original image.
-
-A Tkinter interface allows users to upload road images and adjust colour thresholds.
-
-## Digital Image Processing Techniques
-
-- RGB to HSV colour space conversion
-- White and yellow colour thresholding
-- Binary mask generation
-- Mask combination
-- Polygon-based Region of Interest (ROI)
-- Image masking
-- Lane pixel highlighting
-- Image visualisation
-
-## Processing Steps
-
-1. Upload a road image.
-2. Convert the image from RGB to HSV.
-3. Apply thresholds for white lane markings.
-4. Apply thresholds for yellow lane markings.
-5. Combine the binary colour masks.
-6. Select the road region using a polygon.
-7. Apply the ROI mask.
-8. Highlight detected lane pixels in red.
-9. Display the processed image.
-
-## Tools and Libraries
-
-- Python
-- OpenCV
-- NumPy
-- Matplotlib
-- Tkinter
-
-## Project Files
-
-- [Source Code](Lane_Detection_Source_Code.py.py)
-- [Project Report](Lane_Detection_Project_Report.pdf.pdf)
-- [Presentation](Lane_Detection_Presentation.pdf.pdf)
-- [Detection Results](Lane_Detection_Results.pdf.pdf)
-- [Process Flowchart](Lane_Detection_Flowchart.pdf.pdf)
-
-## How to Run
-
-Install the required libraries:
+Use Python 3 on a desktop with Tkinter and an interactive Matplotlib window. From the folder containing the script, run the following commands.
 
 ```bash
-pip install opencv-python numpy matplotlib
+python -m pip install opencv-python numpy matplotlib
+python Lane_Detection_Source_Code.py.py
 ```
 
-Run:
+1. Click **Upload Image** and choose a road photo.
+2. Click **Run Detection**. In the plot window, click at least three points around the road and press **Enter**.
+3. Check the red overlay. If painted lines disappear in shadow, adjust the brightness threshold and run the detector again.
 
-```bash
-python DIP_Lane_Detection.py
-```
+## Reading the overlay
 
-Upload a road image through the interface. Select the road region using the mouse and press Enter to complete the ROI selection.
+The script converts the image to HSV, builds separate masks for white and yellow pixels and keeps the pixels inside the selected area. The red marks show which pixels passed those checks. Gaps in a dashed line remain gaps.
 
-## Results
+Try the same photograph twice, first with a tight boundary around the road and then with the road shoulder included. This makes it easier to see which bright objects the colour thresholds also pick up. The method works best on clear daytime images and does not estimate a continuous lane boundary.
 
-The method detects white and yellow lane markings in clear daytime road images, including solid and dashed markings.
+## Course materials
 
-Detection becomes less reliable in shadows, poor lighting and areas containing bright objects.
-
-## Limitations
-
-- The ROI must be selected manually.
-- Performance depends on lighting and colour conditions.
-- The method highlights lane pixels without fitting complete lane boundaries.
-
-## Future Improvements
-
-- Automatic ROI selection
-- Canny edge detection
-- Hough line transform
-- Perspective transformation
-- Improved colour thresholding
-- Video-based lane detection
+[Report](Lane_Detection_Project_Report.pdf.pdf) · [Slides](Lane_Detection_Presentation.pdf.pdf) · [Flowchart](Lane_Detection_Flowchart.pdf.pdf)
 
 ## Project Team
+
 
 - Muhammad Usman Shah
 - Muhammad Wajid Jamal
