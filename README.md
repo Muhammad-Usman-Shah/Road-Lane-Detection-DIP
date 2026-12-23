@@ -2,7 +2,7 @@
 
 We used OpenCV to highlight lane markings in red. A bright object beside the road can look like a white stripe, so the first step is to draw a boundary around the part of the road you want to inspect.
 
-[See the detection examples](Lane_Detection_Results.pdf.pdf) · [Open the Python script](Lane_Detection_Source_Code.py.py)
+[See the detection examples](Lane_Detection_Results.pdf) · [Open the Python script](Lane_Detection_Source_Code.py)
 
 ## Try it on a road photo
 
@@ -10,7 +10,7 @@ Use Python 3 on a desktop with Tkinter and an interactive Matplotlib window. Fro
 
 ```bash
 python -m pip install opencv-python numpy matplotlib
-python Lane_Detection_Source_Code.py.py
+python Lane_Detection_Source_Code.py
 ```
 
 1. Click **Upload Image** and choose a road photo.
@@ -25,7 +25,7 @@ Try the same photograph twice, first with a tight boundary around the road and t
 
 ## Course materials
 
-[Report](Lane_Detection_Project_Report.pdf.pdf) · [Slides](Lane_Detection_Presentation.pdf.pdf) · [Flowchart](Lane_Detection_Flowchart.pdf.pdf)
+[Report](Lane_Detection_Project_Report.pdf) · [Slides](Lane_Detection_Presentation.pdf) · [Flowchart](Lane_Detection_Flowchart.pdf)
 
 ## Project Team
 
